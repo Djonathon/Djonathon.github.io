@@ -34,39 +34,22 @@ layout: default
       <div class="grain"></div>
     </div>
     <div class="wrap">
-      <h1 class="hero-title">
-        <span class="l1">Data thinking,</span>
-        <span class="l2">product building<span class="dot">.</span></span>
-      </h1>
-      <p class="hero-sub">I build tools that solve problems — web extensions, written content, apps, and whatever else comes my way.</p>
+      <span class="eyebrow hero-eyebrow">Dmitri Spiropoulos · Writer of PlotStack</span>
+      <h1 class="hero-title">The dashboard was the easy part<span class="dot">.</span></h1>
+      <p class="hero-sub">Almost a decade in BI and data science, including startups and Fortune 500 teams. Every other Sunday I send PlotStack, an email with real lessons from dashboards, stakeholders, and the mistakes in between.</p>
 
-      <aside class="hero-tracker reveal" aria-label="Stats">
-        <div class="ht-row">
-          <span class="eyebrow live"><span class="pulse" aria-hidden="true"></span> Users saved</span>
-          <span class="ht-figure">
-            <span class="count ht-total" data-decimals="1" data-dur="1800">—</span>
-            <span class="ht-unit">hrs<span class="dot">.</span></span>
-            <span class="ht-cap">across my solutions</span>
-          </span>
+      <div class="hero-cta">
+        <div class="hero-signup">
+          <a class="btn btn-accent" href="#subscribe">Sign me up</a>
         </div>
-        <div class="ht-row-sep" aria-hidden="true"></div>
-        <div class="ht-row">
-          <span class="eyebrow no-dash"><span class="dot-static" aria-hidden="true"></span> Monthly readers</span>
-          <span class="ht-figure">
-            <span class="count">2,000+</span>
-            <span class="ht-cap">data professionals per month</span>
-          </span>
-        </div>
-      </aside>
-
-      <div class="hero-meta">
-        <a class="scroll-cue" href="#intro">
-          <span class="ring">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M8 14l5-5M8 14l-5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Meet Dmitri
-        </a>
+        <a class="hero-sponsor" href="#partner">Sponsor an issue <span class="arr">→</span></a>
       </div>
+
+      <ul class="hero-badges reveal" aria-label="PlotStack stats">
+        <li><span class="hb-val">2,000+</span> <span class="hb-label">monthly readers</span></li>
+        <li><span class="hb-val">32%</span> <span class="hb-label">open rate</span></li>
+        <li><span class="hb-val">40+</span> <span class="hb-label">issues published</span></li>
+      </ul>
     </div>
   </section>
 
@@ -81,7 +64,7 @@ layout: default
       <div class="grid">
         <div class="reveal">
           <p class="intro-bio">
-            Hi there, I'm <b><span class="hl">Dmitri Spiropoulos</span></b>. PlotStack and everything else here came from the same place: something I wanted to exist that didn't, so I built it. Take a look around, and reach out if you have any questions or want to collaborate.
+            I'm <b><span class="hl">Dmitri Spiropoulos</span></b>, a BI and data science analyst. Most of what I know about this work came from the parts nobody trains you for: the stakeholder questions, the numbers that were almost wrong, the dashboards nobody opened. I write those down in PlotStack and on Medium. Reach out if you have a question or want to collaborate.
           </p>
           <div class="intro-links">
             <a class="chip" href="https://www.plotstack.dev/" target="_blank" rel="noopener">PlotStack <span class="arr">→</span></a>
@@ -216,6 +199,7 @@ layout: default
           <div class="partner-stats">
             <span class="ps-live"><span class="pulse" aria-hidden="true"></span> Live</span>
             <div class="ps-item">
+              {% comment %} TODO: confirm current active subscriber count (318 is out of date). {% endcomment %}
               <span class="ps-val">318</span>
               <span class="ps-label">active subscribers</span>
             </div>
@@ -260,7 +244,6 @@ layout: default
       <div class="brand">
         <span>
           <span class="name">Dmitri Spiropoulos</span>
-          <span class="f-tag">Data thinking, product building. Tools that solve problems.</span>
         </span>
       </div>
       <div class="f-links">
@@ -300,50 +283,6 @@ layout: default
       if (r.top < vh * 0.92 && r.bottom > 0) { el.classList.add('in'); io.unobserve(el); }
     });
   });
-
-  // count-up
-  var fmtInt = new Intl.NumberFormat('en-US');
-  var prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function animateCount(el) {
-    var to = parseFloat(el.dataset.to || '0');
-    var dur = parseFloat(el.dataset.dur || '1500');
-    var decimals = parseInt(el.dataset.decimals || '0', 10);
-    var fmt = decimals > 0
-      ? new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-      : fmtInt;
-    if (prefersReduce) { el.textContent = fmt.format(to); return; }
-    var t0 = performance.now();
-    function step(now) {
-      var p = Math.min((now - t0) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = decimals > 0
-        ? Math.round(to * eased * Math.pow(10, decimals)) / Math.pow(10, decimals)
-        : Math.round(to * eased);
-      el.textContent = fmt.format(val);
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Supabase hours — fetch first, then animate
-  (function() {
-    var SB_URL = 'https://xuvhjdeckxxepfpatouy.supabase.co';
-    var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1dmhqZGVja3h4ZXBmcGF0b3V5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3ODE2NTgsImV4cCI6MjA5NDM1NzY1OH0.DYxy2cUWEmZFQbwiTLtif7pa3Lr6Ekf3H4KTTTQPTlI';
-    var totalEl = document.querySelector('.ht-total');
-    fetch(SB_URL + '/rest/v1/rpc/get_hours_saved', {
-      method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-      body: '{}'
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(v) {
-      if (v != null && totalEl) {
-        totalEl.dataset.to = parseFloat(v);
-        animateCount(totalEl);
-      }
-    })
-    .catch(function() {});
-  }());
 
   // blob mouse parallax
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
