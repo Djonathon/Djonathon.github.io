@@ -418,7 +418,7 @@ img { max-width: 100%; display: block; }
 
 .partner-stats {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   flex-wrap: wrap;
   gap: 0;
@@ -464,6 +464,7 @@ img { max-width: 100%; display: block; }
   color: color-mix(in oklab, var(--accent) 70%, var(--ink));
   font-weight: 500;
 }
+.ps-note { font-style: italic; color: var(--muted); }
 
 /* ============================================================
    SUBSCRIBE
@@ -503,10 +504,24 @@ img { max-width: 100%; display: block; }
   .portrait-wrap { max-width: 340px; }
   .proj-grid { grid-template-columns: repeat(2,1fr); }
 }
+@media (min-width: 941px){
+  .partner-stats { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr; width: 100%; max-width: 860px; }
+  .ps-live { grid-column: 1 / -1; }
+  .ps-item { padding: 0 12px; white-space: nowrap; }
+  .ps-divider { align-self: center; background: var(--line); }
+}
+@media (max-width: 940px){
+  .partner-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 0; padding-block: 24px 28px; }
+  .ps-live { grid-column: 1 / -1; margin-bottom: 0; }
+  .ps-divider { display: none; }
+}
 @media (max-width: 860px){
   .nav-links { display: none; }
 }
 @media (max-width: 620px){
   .proj-grid { grid-template-columns: 1fr; }
   .section-head { margin-bottom: 36px; }
+  .partner-stats { grid-template-columns: 1fr; gap: 24px 0; }
+  .ps-item { gap: 7px; }
+  .ps-divider { display: block; width: 56px; height: 1px; justify-self: center; background: var(--line); }
 }
